@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Диана Кордыш — Школа по Латинской Америке 2026</title>
+<style>
+  :root {
+    --ink:      #0e0e0e;
+    --mid:      #4a4a4a;
+    --light:    #f7f5f2;
+    --border:   #e4e0d8;
+    --accent:   #8B1A1A;   /* глубокий красный — нейтральный, дипломатичный */
+    --accent2:  #C0392B;
+    --gold:     #b5853a;   /* латиноамериканская нотка */
+    --pad:      64px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: #fff;
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--accent);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 10px 24px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px var(--pad) 52px;
+    display: flex;
+    align-items: flex-start;
+    gap: 44px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-photo {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 10%;
+    flex-shrink: 0;
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .hero-name {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin-bottom: 4px;
+  }
+  .hero-tag {
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .hero-bio {
+    font-size: .92rem;
+    color: var(--mid);
+    max-width: 500px;
+    line-height: 1.85;
+  }
+  .hero-bio strong { color: var(--ink); }
+
+  /* ── WRAP ── */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 var(--pad); }
+
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px; margin-top: 52px;
+  }
+  .sec-label span {
+    font-size: .65rem; font-weight: 800;
+    letter-spacing: .22em; text-transform: uppercase;
+    color: var(--accent); white-space: nowrap;
+  }
+  .sec-label::after {
+    content: ""; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ── ACHIEVEMENT CARD ── */
+  .acard {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 32px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+  }
+  .acard::before {
+    content: "";
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold);
+  }
+  .acard-meta {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .acard-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .acard-org {
+    font-size: .82rem;
+    color: var(--mid);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .acard-org::before { content: "—"; color: var(--border); }
+  .acard-body {
+    font-size: .88rem;
+    color: var(--mid);
+    line-height: 1.8;
+  }
+  .acard-tag {
+    display: inline-block;
+    margin-top: 14px;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 4px 10px;
+  }
+
+  /* ── RELEVANCE BLOCK ── */
+  .relevance {
+    background: var(--light);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 22px 28px;
+    margin-bottom: 16px;
+  }
+  .relevance-head {
+    font-size: .7rem; font-weight: 800;
+    letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px;
+  }
+  .relevance p {
+    font-size: .88rem; color: var(--mid); line-height: 1.8;
+  }
+  .relevance strong { color: var(--ink); }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 0;
+    margin: 44px 0 0;
+    text-align: center;
+  }
+  .quote p {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--mid);
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  .quote cite {
+    display: block;
+    font-size: .72rem; font-style: normal;
+    font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin-top: 10px;
+  }
+
+  /* ── CONTACTS ── */
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    padding: 36px 0 56px;
+  }
+  .citem {
+    display: flex; align-items: center; gap: 8px;
+    font-size: .85rem; color: var(--mid); text-decoration: none;
+  }
+  .citem:hover { color: var(--accent); }
+  .citem .ci {
+    width: 26px; height: 26px;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .65rem; font-weight: 800; color: var(--accent);
+    letter-spacing: .05em; text-transform: uppercase; flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,.4);
+    text-align: center;
+    font-size: .7rem;
+    letter-spacing: .1em;
+    padding: 14px;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 640px) {
+    :root { --pad: 20px; }
+    .hero { flex-direction: column; gap: 22px; padding-top: 36px; }
+    .hero-name { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Заявка · Школа по Латинской Америке — 2026 · Фонд Горчакова</div>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-photo" src="photo.jpeg" alt="Диана Кордыш" onerror="this.style.display='none'">
+  <div>
+    <div class="hero-name">Диана Кордыш</div>
+    <div class="hero-tag">Специалист по учебно-методической работе · РГГУ · Москва</div>
+    <p class="hero-bio">
+      Работаю на кафедре иностранных языков РГГУ. Исследую пересечение <strong>цифровой дипломатии, романских языков и ИИ</strong> — с прицелом на страны Глобального Юга, прежде всего Латинскую Америку. Прохожу переподготовку в области <strong>анализа международных отношений</strong>. Изучаю испанский язык — следующая цель DELE A2.
+    </p>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- SECTION: АКАДЕМИЧЕСКИЕ ДОСТИЖЕНИЯ (ПОВЕСТКА ФОРУМА) -->
+  <div class="sec-label"><span>Академические достижения, связанные с повесткой форума</span></div>
+
+  <!-- МГИМО ДОКЛАД -->
+  <div class="acard">
+    <div class="acard-meta">30 мая 2026 · Конференция · МГИМО</div>
+    <div class="acard-title">«Цифровая дипломатия: как ИИ расширяет доступ к романским языкам в странах Глобального Юга»</div>
+    <div class="acard-org">МГИМО (У) МИД России — научно-практическая конференция по инновационной лингводидактике романских языков</div>
+    <div class="acard-body">
+      Доклад анализирует, как искусственный интеллект становится инструментом цифровой дипломатии и перераспределяет доступ к испанскому и португальскому языкам в Латинской Америке и Африке.
+      Рассмотрены три модели: суверенные языковые модели (Latam-GPT), офлайн-решения для регионов без стабильного интернета (M-Shule, EON Access AI) и децентрализованные международные инициативы (Masakhane, Global AI Impact Commons).
+      <br><br>
+      Ключевой тезис: <em>ИИ в преподавании романских языков сегодня — не педагогический инструмент, а инфраструктура символической власти. Вопрос не в том, будет ли ИИ в образовании, а в том, кто и на каких условиях сможет им воспользоваться.</em>
+    </div>
+    <span class="acard-tag">Цифровая дипломатия · Latinoamérica · Глобальный Юг</span>
+  </div>
+
+  <!-- RELEVANCE 1 -->
+  <div class="relevance">
+    <div class="relevance-head">Связь с темой Школы</div>
+    <p>Тема форума — «<strong>Россия и Латинская Америка: в поиске новых решений</strong>». Цифровая дипломатия через языковые технологии — это именно такое решение: не политическое, а инфраструктурное. Россия, как и страны Латинской Америки, заинтересована в <strong>технологическом суверенитете</strong> и альтернативных цифровых экосистемах. Опыт Latam-GPT и открытых языковых платформ — конкретный кейс для обсуждения научно-технологического партнёрства.</p>
+  </div>
+
+  <!-- РГГУ ПЕРЕПОДГОТОВКА -->
+  <div class="acard">
+    <div class="acard-meta">Ноябрь — декабрь 2025 · Повышение квалификации · РГГУ</div>
+    <div class="acard-title">«Анализ и экспертная оценка международных отношений и мировой политики»</div>
+    <div class="acard-org">РГГУ (ФГАОУ ВО) · 24 академических часа · Удостоверение ПК 771842091</div>
+    <div class="acard-body">
+      Программа охватывает методологию анализа международных отношений, инструменты экспертной оценки в мировой политике и современные подходы к изучению региональных систем. Переподготовка позволяет системно работать с дипломатическим контекстом, не ограничиваясь технологической рамкой.
+    </div>
+    <span class="acard-tag">Международные отношения · Экспертный анализ · Мировая политика</span>
+  </div>
+
+  <!-- RELEVANCE 2 -->
+  <div class="relevance">
+    <div class="relevance-head">Связь с темой Школы</div>
+    <p>«Школа по Латинской Америке» — прежде всего <strong>аналитический и экспертный</strong> формат: лекции дипломатов, круглые столы по российско-латиноамериканскому сотрудничеству. Переподготовка по МО даёт необходимый понятийный аппарат для участия в этих дискуссиях не как студент-энтузиаст, а как специалист, знакомый с методологией международно-политического анализа.</p>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="quote">
+    <p>«Испанский и португальский — языки более 700 миллионов человек. Если ИИ не будет работать на этих языках в их реальных, региональных вариантах, он воспроизведёт то неравенство, которое уже существует в образовании.»</p>
+    <cite>— из доклада в МГИМО, 30 мая 2026</cite>
+  </div>
+
+  <!-- CONTACTS -->
+  <div class="sec-label"><span>Контакты</span></div>
+  <div class="contacts">
+    <a class="citem" href="mailto:kordysh.diana@mail.ru">
+      <span class="ci">@</span>kordysh.diana@mail.ru
+    </a>
+    <a class="citem" href="https://t.me/journey_into_academia">
+      <span class="ci">tg</span>@journey_into_academia
+    </a>
+    <a class="citem" href="https://vk.com/id_diana_ui">
+      <span class="ci">vk</span>vk.com/id_diana_ui
+    </a>
+    <a class="citem" href="https://disk.yandex.ru/d/8AuYW4oUzHu-Lw">
+      <span class="ci">↗</span>Портфолио (Яндекс Диск)
+    </a>
+  </div>
+
+</div><!-- /wrap -->
+
+<footer>Кордыш Диана Михайловна · Заявка на Школу по Латинской Америке 2026 · Фонд Горчакова</footer>
+
+</body>
+</html>
